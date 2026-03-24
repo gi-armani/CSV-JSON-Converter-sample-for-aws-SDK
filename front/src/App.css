@@ -1,0 +1,186 @@
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.main-title {
+  color: white;
+  font-size: 36px;
+  margin-bottom: 30px;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  padding: 40px;
+  max-width: 800px;
+  width: 100%;
+}
+
+.section-title {
+  color: #333;
+  font-size: 20px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 10px;
+}
+
+.upload-section {
+  margin-bottom: 40px;
+}
+
+.file-input-wrapper {
+  margin-bottom: 20px;
+}
+
+.file-label {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #667eea;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.file-label:hover {
+  background: #5568d3;
+}
+
+.file-name {
+  margin-left: 15px;
+  color: #666;
+  font-size: 14px;
+}
+
+.btn-convert {
+  background: #10b981;
+  color: white;
+  width: 100%;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.btn-convert:hover:not(:disabled) {
+  background: #059669;
+}
+
+.btn-convert:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+}
+
+.results-section {
+  margin-top: 0;
+}
+
+.search-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.s3-key-input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: 'Courier New', monospace;
+}
+
+.s3-key-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.btn-search {
+  padding: 12px 24px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+  white-space: nowrap;
+}
+
+.btn-search:hover {
+  background: #2563eb;
+}
+
+.search-status {
+  padding: 15px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.search-status.checking {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.search-status.found {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.search-status.not-found {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.search-status.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.btn-download {
+  margin-top: 15px;
+  padding: 12px 24px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+  width: 100%;
+}
+
+.btn-download:hover {
+  background: #059669;
+}
+
+.status {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.status.success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
