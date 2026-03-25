@@ -1,3 +1,5 @@
+This sample works with AWS Lambda, Amazon S3, and the AWS SDK for JavaScript
+
 # CSV to JSON Converter Lambda
 
 AWS Lambda function that retrieves a CSV file from an S3 bucket, converts it to JSON format, and uploads it to another S3 bucket.
