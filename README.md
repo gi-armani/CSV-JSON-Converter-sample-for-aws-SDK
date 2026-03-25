@@ -1,4 +1,4 @@
-This sample works with AWS Lambda, Amazon S3, and the AWS SDK for JavaScript
+This sample works with AWS Lambda, Amazon S3, Amazon Cognito, Amazon IAM, and the AWS SDK for JavaScript
 
 # CSV to JSON Converter Lambda
 
