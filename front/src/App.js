@@ -1,14 +1,15 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import {fromCognitoIdentityPool} from "@aws-sdk/credential-providers";
 import { S3Client, PutObjectCommand, HeadObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
 import './App.css';
 
-// Configurar credenciais AWS (APENAS PARA TESTE - NÃO USAR EM PRODUÇÃO)
+const REGION = '';
 const clienteS3 = new S3Client({
-  region: '',
-  credentials: {
-    accessKeyId: '',
-    secretAccessKey: ''
-  }
+  region: REGION,
+  credentials: fromCognitoIdentityPool({
+    clientConfig: { region: REGION }, 
+    identityPoolId: ''
+  })
 });
 
 const BUCKET_ENTRADA = '';
