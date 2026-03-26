@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import {fromCognitoIdentityPool} from "@aws-sdk/credential-providers";
-import { S3Client, PutObjectCommand, HeadObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
+import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
 import './App.css';
 
-const REGION = '';
+const REGION = 'us-west-2';
+const IDENTITY_POOL_ID = '';
+
 const clienteS3 = new S3Client({
   region: REGION,
   credentials: fromCognitoIdentityPool({
     clientConfig: { region: REGION }, 
-    identityPoolId: ''
+    identityPoolId: IDENTITY_POOL_ID
   })
 });
 
@@ -21,7 +23,6 @@ function App() {
   const [chaveS3, setChaveS3] = useState('');
   const [status, setStatus] = useState({ mensagem: '', tipo: '' });
   const [statusBusca, setStatusBusca] = useState({ mensagem: '', tipo: '' });
-  const [mostrarBotaoDownload, setMostrarBotaoDownload] = useState(false);
 
   const handleArquivoChange = (e) => {
     const file = e.target.files[0];
@@ -60,46 +61,12 @@ function App() {
     }
   };
 
-  const handleBuscar = async () => {
+  const handleDownload = async () => {
     if (!chaveS3.trim()) {
       mostrarStatusBusca('Por favor, digite uma chave S3', 'error');
       return;
     }
 
-    await verificarStatusArquivoS3(chaveS3);
-  };
-
-  const verificarStatusArquivoS3 = async (chave) => {
-    mostrarStatusBusca('Verificando S3 para arquivo convertido...', 'checking');
-    setMostrarBotaoDownload(false);
-
-    try {
-      const comando = new HeadObjectCommand({
-        Bucket: BUCKET_SAIDA,
-        Key: chave
-      });
-
-      const dados = await clienteS3.send(comando);
-      const dataModificacao = dados.LastModified.toLocaleString('pt-BR');
-      
-      mostrarStatusBusca(`Arquivo encontrado! Última modificação: ${dataModificacao}`, 'found');
-      setMostrarBotaoDownload(true);
-    } catch (erro) {
-      console.error('Erro completo:', erro);
-      console.error('Nome do erro:', erro.name);
-      console.error('Código do erro:', erro.$metadata?.httpStatusCode);
-      
-      if (erro.name === 'NotFound' || erro.$metadata?.httpStatusCode === 404) {
-        mostrarStatusBusca('Arquivo não encontrado. A conversão pode ainda estar em andamento.', 'not-found');
-      } else if (erro.name === 'Forbidden' || erro.$metadata?.httpStatusCode === 403) {
-        mostrarStatusBusca('Acesso negado. Verifique as permissões do bucket e credenciais AWS.', 'error');
-      } else {
-        mostrarStatusBusca(`Erro: ${erro.message}`, 'error');
-      }
-    }
-  };
-
-  const handleDownload = async () => {
     try {
       mostrarStatusBusca('Baixando arquivo...', 'checking');
 
@@ -122,7 +89,13 @@ function App() {
       mostrarStatusBusca('Arquivo baixado com sucesso!', 'found');
     } catch (erro) {
       console.error('Erro ao baixar arquivo:', erro);
-      mostrarStatusBusca(`Erro ao baixar: ${erro.message}`, 'error');
+      if (erro.name === 'NoSuchKey' || erro.$metadata?.httpStatusCode === 404) {
+        mostrarStatusBusca('Arquivo ainda não disponível. A conversão pode estar em andamento, tente novamente em alguns segundos.', 'not-found');
+      } else if (erro.name === 'AccessDenied' || erro.$metadata?.httpStatusCode === 403) {
+        mostrarStatusBusca('Acesso negado. Verifique as permissões do bucket e credenciais AWS.', 'error');
+      } else {
+        mostrarStatusBusca(`Erro ao baixar: ${erro.message}`, 'error');
+      }
     }
   };
 
@@ -174,19 +147,14 @@ function App() {
               value={chaveS3}
               onChange={(e) => setChaveS3(e.target.value)}
             />
-            <button className="btn-search" onClick={handleBuscar}>
-              Verificar Status
+            <button className="btn-download" onClick={handleDownload}>
+              Baixar Arquivo JSON
             </button>
           </div>
           {statusBusca.mensagem && (
             <div className={`search-status ${statusBusca.tipo}`}>
               {statusBusca.mensagem}
             </div>
-          )}
-          {mostrarBotaoDownload && (
-            <button className="btn-download" onClick={handleDownload}>
-              Baixar Arquivo JSON
-            </button>
           )}
         </div>
 
